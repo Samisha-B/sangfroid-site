@@ -1,21 +1,23 @@
-import type { Config } from "tailwindcss";
+import type { Config } from 'tailwindcss';
 
 const config: Config = {
-  content: ["./src/**/*.{ts,tsx}"],
+  content: ['./src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        porcelain: "#F6F0E9",
-        espresso: "#251B1B",
-        burgundy: "#783D46",
-        rose: "#D9B7AE",
-        champagne: "#C9A66B",
-        taupe: "#B9AAA5",
+        plum: '#35104F',
+        midnight: '#170B1D',
+        cream: '#FFF0E8',
+        pink: '#F02D91',
+        violet: '#8D4BE8',
+        lavender: '#C7A5E8',
+        rose: '#D8A8BB',
+        ink: '#211522',
+        mauve: '#765F72',
       },
       fontFamily: {
-        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        serif: ["var(--font-serif)", "Georgia", "serif"],
-        mono: ["var(--font-mono)", "monospace"],
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'Georgia', 'serif'],
       },
     },
   },

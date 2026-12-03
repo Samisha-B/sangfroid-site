@@ -1,25 +1,31 @@
-import Link from "next/link";
+import Link from 'next/link';
+import Logo from './Logo';
+import { NAV, SITE, hasEmail } from '@/lib/site';
 
 export default function Footer() {
-  const email = process.env.NEXT_PUBLIC_CONTACT_EMAIL;
   return (
-    <footer className="dark-section bg-espresso text-porcelain">
-      <div className="mx-auto grid max-w-6xl gap-8 px-6 py-16 md:grid-cols-3">
-        <div>
-          <p className="text-sm font-semibold tracking-[0.25em]">SANGFROID</p>
-          <p className="mt-3 font-serif text-xl italic">Future, with composure.</p>
+    <footer className='dark-section bg-midnight text-cream'>
+      <div className='container-x py-20'>
+        <p className='eyebrow text-lavender'>Start a project</p>
+        <h2 className='display mt-4 max-w-3xl text-5xl md:text-7xl'>
+          Have something good <span className='italic text-pink'>in mind?</span>
+        </h2>
+        <div className='mt-10 flex flex-wrap items-center gap-4'>
+          <Link href='/contact' className='btn-light'>Tell us about your project <span className='arrow' aria-hidden='true'>→</span></Link>
+          {hasEmail && <a href={`mailto:${SITE.email}`} className='btn-ghost text-cream'>{SITE.email}</a>}
         </div>
-        <nav aria-label="Footer" className="flex flex-col gap-2 text-sm">
-          <Link href="/work">Work</Link>
-          <Link href="/services">Services</Link>
-          <Link href="/about">About</Link>
-          <Link href="/contact">Contact</Link>
-        </nav>
-        <div className="text-sm">
-          {email ? <a href={`mailto:${email}`} className="underline">{email}</a> : <span className="text-taupe">Email coming soon</span>}
+        <div className='mt-20 flex flex-col gap-8 border-t border-cream/15 pt-10 md:flex-row md:items-center md:justify-between'>
+          <div>
+            <Logo light />
+            <p className='mt-3 text-sm text-lavender'>{SITE.tagline}</p>
+          </div>
+          <nav aria-label='Footer' className='flex flex-wrap gap-x-8 gap-y-3 text-sm'>
+            {NAV.map((n) => (<Link key={n.href} href={n.href} className='navlink'>{n.label}</Link>))}
+            <Link href='/privacy' className='navlink'>Privacy</Link>
+          </nav>
         </div>
+        <p className='mt-10 text-xs text-lavender'>© {new Date().getFullYear()} Sangfroid. All rights reserved.</p>
       </div>
-      <p className="eyebrow border-t border-taupe/30 py-6 text-center text-taupe">© Sangfroid</p>
     </footer>
   );
 }

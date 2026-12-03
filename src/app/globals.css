@@ -2,19 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --porcelain: #F6F0E9;
-  --espresso: #251B1B;
-  --burgundy: #783D46;
-}
-
 html { scroll-behavior: smooth; }
-body { @apply bg-porcelain text-espresso font-sans antialiased; }
+body { @apply bg-cream font-sans text-[16px] leading-relaxed text-ink antialiased md:text-[17px]; }
 
-:focus-visible { outline: 2px solid #783D46; outline-offset: 3px; }
-.dark-section :focus-visible { outline-color: #F6F0E9; }
+:focus-visible { outline: 2px solid #8D4BE8; outline-offset: 3px; }
+.dark-section :focus-visible { outline-color: #FFF0E8; }
 
-.eyebrow { @apply font-mono text-xs uppercase tracking-[0.18em]; }
+@layer components {
+  .eyebrow { @apply font-sans text-xs font-semibold uppercase tracking-[0.16em]; }
+  .container-x { @apply mx-auto w-full max-w-6xl px-6; }
+  .display { @apply font-display font-medium leading-[1.02] tracking-tight; }
+  .btn { @apply inline-flex items-center gap-2 rounded-full bg-plum px-6 py-3 text-sm font-semibold text-cream transition duration-200 hover:bg-pink hover:text-midnight active:scale-[0.97]; }
+  .btn-light { @apply inline-flex items-center gap-2 rounded-full bg-cream px-6 py-3 text-sm font-semibold text-plum transition duration-200 hover:bg-pink hover:text-midnight active:scale-[0.97]; }
+  .btn-ghost { @apply inline-flex items-center gap-2 rounded-full border border-current px-6 py-3 text-sm font-semibold transition duration-200 hover:border-pink hover:text-pink active:scale-[0.97]; }
+  .btn .arrow, .btn-light .arrow, .btn-ghost .arrow { transition: transform 0.2s ease-out; }
+  .btn:hover .arrow, .btn-light:hover .arrow, .btn-ghost:hover .arrow { transform: translateX(4px); }
+  .navlink { background: linear-gradient(#F02D91, #F02D91) left bottom / 0 2px no-repeat; padding-bottom: 4px; transition: background-size 0.22s ease-out; }
+  .navlink:hover, .navlink[aria-current='page'] { background-size: 100% 2px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

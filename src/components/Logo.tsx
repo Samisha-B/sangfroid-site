@@ -1,9 +1,11 @@
-export default function Logo({ className = "h-8 w-8" }: { className?: string }) {
-  // PLACEHOLDER mark: replace with the final custom SVG ("The Shift").
+import Link from 'next/link';
+import Star from './Star';
+
+export default function Logo({ light = false }: { light?: boolean }) {
   return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden="true" fill="none">
-      <circle cx="18" cy="24" r="14" fill="currentColor" opacity="0.9" />
-      <rect x="20" y="10" width="20" height="28" fill="#783D46" style={{ mixBlendMode: "multiply" }} />
-    </svg>
+    <Link href='/' aria-label='Sangfroid home' className={`inline-flex items-center gap-2 ${light ? 'text-cream' : 'text-plum'}`}>
+      <Star className='h-4 w-4 text-pink' />
+      <span className='font-display text-2xl font-semibold lowercase tracking-[0.28em]'>sangfroid</span>
+    </Link>
   );
 }
