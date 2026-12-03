@@ -7,7 +7,8 @@ const config: Config = {
       colors: {
         plum: '#35104F',
         midnight: '#170B1D',
-        cream: '#FFF0E8',
+        cream: '#FFFAF7',
+        blush: '#FFF0E8',
         pink: '#F02D91',
         violet: '#8D4BE8',
         lavender: '#C7A5E8',
