@@ -1,11 +1,10 @@
 # Sangfroid site
 
-Next.js (App Router) + Tailwind + GSAP.
+Next.js 14 (App Router) + Tailwind + GSAP.
 
 ```bash
-cp .env.example .env.local   # then put the real studio email in
+cp .env.example .env.local
 npm install
-npm run dev                  # http://localhost:3000
+npm run dev      # http://localhost:3000
+npm run build && npm start   # production check
 ```
-
-Assets: videos in `public/video/`, posters in `public/posters/`, images in `public/img/`.
